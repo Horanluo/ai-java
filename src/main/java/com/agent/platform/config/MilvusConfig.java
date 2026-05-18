@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.concurrent.TimeUnit;
+
 /**
  * Milvus 向量数据库配置类
  */
@@ -33,9 +35,9 @@ public class MilvusConfig {
         ConnectParam connectParam = ConnectParam.newBuilder()
                 .withHost(host)
                 .withPort(port)
-                .withConnectTimeout(10)
-                .withKeepAliveTime(55)
-                .withKeepAliveTimeout(20)
+                .withConnectTimeout(10, TimeUnit.SECONDS)
+                .withKeepAliveTime(55, TimeUnit.SECONDS)
+                .withKeepAliveTimeout(20, TimeUnit.SECONDS)
                 .build();
 
         log.info("初始化 Milvus 连接: {}:{}", host, port);

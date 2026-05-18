@@ -1,6 +1,5 @@
 package com.agent.platform.infrastructure.llm;
 
-import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
@@ -22,16 +21,19 @@ import reactor.core.publisher.Flux;
  */
 @Slf4j
 @Component
-@RequiredArgsConstructor
 public class ModelRouter {
 
-    @Qualifier("primaryChatModel")
     private final OpenAiChatModel primaryModel;
-
-    @Qualifier("fallbackChatModel")
     private final OpenAiChatModel fallbackModel;
-
     private final CircuitBreaker circuitBreaker;
+
+    public ModelRouter(@Qualifier("primaryChatModel") OpenAiChatModel primaryModel,
+                       @Qualifier("fallbackChatModel") OpenAiChatModel fallbackModel,
+                       CircuitBreaker circuitBreaker) {
+        this.primaryModel = primaryModel;
+        this.fallbackModel = fallbackModel;
+        this.circuitBreaker = circuitBreaker;
+    }
 
     /**
      * 同步调用模型，自带熔断降级
